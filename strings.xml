@@ -1,3 +1,17 @@
 <resources>
     <string name="app_name">Apna Saathi</string>
+    <string name="app_name_hindi">अपना साथी</string>
+    <string name="toast_link_copied">लिंक कॉपी हो गया</string>
+    <string name="button_copy_link">लिंक कॉपी करें</string>
+    <string name="default_clipboard_label">Apna Saathi Link</string>
+    <string name="cd_hero_banner">Apna Saathi community illustration showing friends sharing links</string>
+    <string name="cd_copy_icon">Copy link to clipboard</string>
+    <string name="cd_share_icon">Share invite link</string>
+    <string name="cd_qr_badge">Share card icon</string>
+    <string name="btn_listen_hindi">सुनें (बोलकर बताएं)</string>
+    <string name="btn_stop_hindi">रोकें</string>
+    <string name="btn_ask_voice">बोलकर पूछें</string>
+    <string name="cd_mic_icon">Ask question with microphone</string>
+    <string name="cd_speak_icon">Listen in Hindi voice</string>
+    <string name="cd_stop_voice_icon">Stop Hindi voice</string>
 </resources>

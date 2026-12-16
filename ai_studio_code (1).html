@@ -1,0 +1,1750 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>अपना साथी (Apna Saathi) — लाइव दिल्ली 2D बाज़ार, ड्राइवर, ऑर्डर व हिसाब</title>
+  <style>
+    :root {
+      --bg: #fff8f3;
+      --surface: #ffffff;
+      --surface-soft: #fcf1ea;
+      --border: #e5cfc3;
+      --primary: #c84b17;
+      --primary-dark: #9f360b;
+      --primary-soft: #ffe2d6;
+      --teal: #0e6a65;
+      --teal-soft: #d7f5f1;
+      --marigold: #b4690e;
+      --marigold-soft: #fff0d4;
+      --text: #231915;
+      --muted: #64524a;
+      --success-bg: #dcfce7;
+      --success-text: #166534;
+      --warn-bg: #fef3c7;
+      --warn-text: #92400e;
+      --danger-bg: #fee2e2;
+      --danger-text: #991b1b;
+      --shadow: 0 4px 16px rgba(35, 25, 21, 0.06);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .toran-strip {
+      height: 8px;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--primary) 0 28px,
+        var(--marigold) 28px 56px,
+        var(--teal) 56px 84px
+      );
+    }
+
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1.5px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      box-shadow: 0 2px 10px rgba(35, 25, 21, 0.05);
+    }
+
+    .topbar-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .heart-logo {
+      width: 50px;
+      height: 50px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .brand p {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .status-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      border: 1px solid transparent;
+    }
+
+    .pill-live {
+      background: var(--success-bg);
+      color: var(--success-text);
+      border-color: #86efac;
+    }
+
+    .pill-local {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border-color: #fcd34d;
+    }
+
+    .pill-error {
+      background: var(--danger-bg);
+      color: var(--danger-text);
+      border-color: #fca5a5;
+    }
+
+    .container {
+      max-width: 1220px;
+      margin: 18px auto 48px;
+      padding: 0 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .banner {
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      display: none;
+    }
+
+    .banner.show {
+      display: block;
+    }
+
+    .banner-warn {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border: 1.5px solid #f59e0b;
+    }
+
+    .banner-info {
+      background: var(--teal-soft);
+      color: var(--teal);
+      border: 1.5px solid #5eead4;
+    }
+
+    .banner-error {
+      background: var(--danger-bg);
+      color: var(--danger-text);
+      border: 1.5px solid #f87171;
+    }
+
+    .hero-2d {
+      background: linear-gradient(135deg, #c84b17 0%, #d97706 55%, #0e6a65 100%);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 20px;
+      border: 2px solid #9f360b;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .hero-2d h2 {
+      margin: 0 0 6px;
+      font-size: 24px;
+      line-height: 1.25;
+    }
+
+    .hero-2d p {
+      margin: 0;
+      font-size: 14px;
+      opacity: 0.95;
+    }
+
+    .hero-skyline {
+      background: rgba(255, 248, 243, 0.16);
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      border-radius: 14px;
+      padding: 10px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: var(--surface);
+      padding: 10px;
+      border-radius: var(--radius);
+      border: 1.5px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .nav-btn {
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 44px;
+      transition: all 0.15s ease;
+    }
+
+    .nav-btn:hover {
+      border-color: var(--primary);
+    }
+
+    .nav-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary-dark);
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1.5px dashed var(--border);
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .count-tag {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .field label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 14px;
+      font-family: inherit;
+      background: #fff;
+      color: var(--text);
+      min-height: 42px;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: 2px solid var(--primary);
+      border-color: var(--primary);
+    }
+
+    .btn {
+      border: none;
+      border-radius: 11px;
+      padding: 11px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-teal {
+      background: var(--teal);
+      color: #fff;
+    }
+
+    .btn-teal:hover {
+      background: #09524e;
+    }
+
+    .btn-soft {
+      background: var(--surface-soft);
+      color: var(--text);
+      border: 1.5px solid var(--border);
+    }
+
+    .btn-soft.active-cat {
+      background: var(--teal);
+      color: #fff;
+      border-color: var(--teal);
+    }
+
+    .btn-sm {
+      min-height: 36px;
+      padding: 6px 11px;
+      font-size: 12.5px;
+      border-radius: 8px;
+    }
+
+    .category-buttons {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .list-box {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .record-item {
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .record-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .record-title {
+      font-weight: 800;
+      font-size: 15px;
+    }
+
+    .record-meta {
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .record-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .record-actions select {
+      width: auto;
+      min-width: 170px;
+      min-height: 36px;
+      padding: 6px 10px;
+      font-size: 13px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .badge-ok {
+      background: var(--success-bg);
+      color: var(--success-text);
+    }
+
+    .badge-warn {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+    }
+
+    .badge-err {
+      background: var(--danger-bg);
+      color: var(--danger-text);
+    }
+
+    #apna-saathi-qr-box {
+      background: linear-gradient(180deg, #fffdf9 0%, #fcf1ea 100%);
+      border: 2px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 16px;
+      text-align: center;
+    }
+
+    .qr-img-wrap {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      display: inline-block;
+      margin: 10px auto;
+      max-width: 250px;
+      width: 100%;
+    }
+
+    .qr-img-wrap img {
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+      display: block;
+    }
+
+    .qr-steps {
+      text-align: left;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13.5px;
+      margin-top: 10px;
+    }
+
+    .qr-steps ol {
+      margin: 6px 0 0;
+      padding-left: 18px;
+    }
+
+    .hisab-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .hisab-box {
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .hisab-box small {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .hisab-box strong {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .note-box {
+      background: var(--marigold-soft);
+      border: 1.5px solid #f59e0b;
+      color: #78350f;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .ai-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .ai-reply-box {
+      background: var(--teal-soft);
+      border: 1.5px solid #5eead4;
+      color: #0f3f3c;
+      border-radius: 12px;
+      padding: 14px;
+      margin-top: 12px;
+      font-size: 14px;
+    }
+
+    .empty-msg {
+      text-align: center;
+      padding: 18px;
+      color: var(--muted);
+      border: 1.5px dashed var(--border);
+      border-radius: 12px;
+      background: #fffaf7;
+      font-size: 13.5px;
+    }
+
+    .hidden-section {
+      display: none;
+    }
+
+    @media (max-width: 920px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-2d {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .category-buttons {
+        grid-template-columns: 1fr;
+      }
+      .hero-2d h2 {
+        font-size: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="toran-strip" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="heart-logo" title="Delhi Heart Logo">
+          <svg viewBox="0 0 100 92" width="48" height="48" role="img" aria-label="Heart logo with Delhi written inside">
+            <path d="M50 86 C18 65 4 40 16 20 C25 6 43 9 50 23 C57 9 75 6 84 20 C96 40 82 65 50 86 Z"
+                  fill="#c84b17" stroke="#b4690e" stroke-width="5" stroke-linejoin="round" />
+            <text x="50" y="51" text-anchor="middle" fill="#ffffff"
+                  font-family="system-ui, sans-serif" font-size="20" font-weight="800">Delhi</text>
+          </svg>
+        </div>
+        <div>
+          <h1>अपना साथी (Apna Saathi)</h1>
+          <p>दिल्ली 2D शहर पोर्टल • ड्राइवर, खाना, सामान, QR भुगतान और लाइव हिसाब</p>
+        </div>
+      </div>
+
+      <div class="status-group">
+        <span id="connectionPill" class="pill pill-local">लोकल मोड सक्रिय</span>
+        <span id="syncStatusPill" class="pill pill-local">तैयार</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="configBanner" class="banner banner-warn show">
+      <strong>लोकल मोड सूचना:</strong> अभी <code>firebaseConfig</code> खाली/डिफ़ॉल्ट है, इसलिए ऐप बिना रुके आपके ब्राउज़र में लोकल मोड पर चल रहा है। जैसे ही आप नीचे <code>firebaseConfig</code> भरेंगे, Firebase में लाइव सिंक शुरू हो जाएगा।
+    </div>
+    <div id="toastBanner" class="banner banner-info"></div>
+    <div id="errorBanner" class="banner banner-error"></div>
+
+    <section class="hero-2d">
+      <div>
+        <span class="hero-badge">शुरुआत: दिल्ली • 2D भारतीय शहर स्टाइल</span>
+        <h2>दिल से दिल्ली — अपना साथी लाइव सेवा केंद्र</h2>
+        <p>ड्राइवर, होटल व खाना ऑर्डर, दवाइयाँ, कपड़े, रोज़मर्रा का सामान, QR भुगतान, सीधा एडमिन हिसाब और AI गाइड — सब कुछ एक साफ़ स्क्रीन पर।</p>
+      </div>
+      <div class="hero-skyline" aria-hidden="true">
+        <svg viewBox="0 0 320 110" width="100%" height="95">
+          <rect x="0" y="92" width="320" height="18" rx="6" fill="#231915" opacity="0.45"/>
+          <path d="M126 92 L126 30 L142 18 L178 18 L194 30 L194 92 Z" fill="#ffe2d6"/>
+          <path d="M148 92 L148 52 C148 40 172 40 172 52 L172 92 Z" fill="#c84b17"/>
+          <rect x="18" y="48" width="66" height="44" rx="6" fill="#fff0d4"/>
+          <path d="M18 48 L35 34 L51 48 L67 34 L84 48 Z" fill="#9f360b"/>
+          <rect x="234" y="54" width="66" height="38" rx="6" fill="#d7f5f1"/>
+          <circle cx="250" cy="48" r="10" fill="#ffe2d6"/>
+          <circle cx="284" cy="48" r="10" fill="#ffe2d6"/>
+          <rect x="92" y="72" width="32" height="18" rx="5" fill="#16a34a"/>
+          <rect x="96" y="65" width="22" height="10" rx="3" fill="#facc15"/>
+          <circle cx="99" cy="92" r="5" fill="#111827"/>
+          <circle cx="118" cy="92" r="5" fill="#111827"/>
+        </svg>
+      </div>
+    </section>
+
+    <nav class="nav-bar" aria-label="मुख्य अनुभाग">
+      <button class="nav-btn active" type="button" data-filter="all">सभी सेक्शन एक साथ</button>
+      <button class="nav-btn" type="button" data-filter="drivers">गाड़ी व ड्राइवर</button>
+      <button class="nav-btn" type="button" data-filter="food">होटल व खाना</button>
+      <button class="nav-btn" type="button" data-filter="essentials">मेडिसिन, कपड़े व सामान</button>
+      <button class="nav-btn" type="button" data-filter="admin">एडमिन हिसाब व QR</button>
+      <button class="nav-btn" type="button" data-filter="ai">AI गाइड</button>
+    </nav>
+
+    <div class="main-grid">
+      <div class="stack">
+        <section class="card section-block" data-section="food" id="foodSection">
+          <div class="card-header">
+            <h2 class="card-title">होटल व खाना ऑर्डर</h2>
+            <span id="foodCountTag" class="count-tag">0 ऑर्डर</span>
+          </div>
+
+          <form id="foodOrderForm" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label for="foodCustomerName">ग्राहक का नाम *</label>
+                <input id="foodCustomerName" type="text" placeholder="जैसे: रमेश शर्मा" required />
+              </div>
+              <div class="field">
+                <label for="foodCustomerPhone">मोबाइल नंबर *</label>
+                <input id="foodCustomerPhone" type="tel" placeholder="10 अंकों का नंबर" required />
+              </div>
+              <div class="field">
+                <label for="foodHotelName">होटल / ढाबा नाम *</label>
+                <input id="foodHotelName" type="text" placeholder="जैसे: अपना दिल्ली ढाबा" required />
+              </div>
+              <div class="field">
+                <label for="foodItems">खाना आइटम *</label>
+                <input id="foodItems" type="text" placeholder="जैसे: 2 स्पेशल थाली, लस्सी" required />
+              </div>
+              <div class="field">
+                <label for="foodAddress">डिलीवरी पता *</label>
+                <input id="foodAddress" type="text" placeholder="जैसे: करोल बाग, गली 4" required />
+              </div>
+              <div class="field">
+                <label for="foodAmount">कुल राशि (₹) *</label>
+                <input id="foodAmount" type="number" min="1" step="1" placeholder="जैसे: 280" required />
+              </div>
+            </div>
+            <button class="btn btn-primary" type="submit">नया खाना ऑर्डर जोड़ें</button>
+          </form>
+
+          <div id="foodOrdersList" class="list-box"></div>
+        </section>
+
+        <section class="card section-block" data-section="essentials" id="essentialsSection">
+          <div class="card-header">
+            <h2 class="card-title">ज़रूरी सामान ऑर्डर</h2>
+            <span id="serviceCountTag" class="count-tag">0 ऑर्डर</span>
+          </div>
+
+          <div class="category-buttons" role="group" aria-label="सामान की श्रेणी">
+            <button type="button" class="btn btn-soft active-cat" data-cat="medicine">मेडिसिन (दवाइयाँ)</button>
+            <button type="button" class="btn btn-soft" data-cat="clothes">कपड़े</button>
+            <button type="button" class="btn btn-soft" data-cat="essentials">अन्य ज़रूरी सामान</button>
+          </div>
+
+          <form id="serviceOrderForm" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label for="serviceCategoryLabel">चुनी हुई श्रेणी</label>
+                <input id="serviceCategoryLabel" type="text" value="मेडिसिन (दवाइयाँ)" readonly />
+              </div>
+              <div class="field">
+                <label for="serviceCustomerName">ग्राहक का नाम *</label>
+                <input id="serviceCustomerName" type="text" placeholder="जैसे: सुनीता देवी" required />
+              </div>
+              <div class="field">
+                <label for="serviceItemName">दवाई / कपड़ा / सामान विवरण *</label>
+                <input id="serviceItemName" type="text" placeholder="जैसे: बुखार किट / कॉटन कुर्ता" required />
+              </div>
+              <div class="field">
+                <label for="serviceAddress">पता व मोबाइल *</label>
+                <input id="serviceAddress" type="text" placeholder="पता और नंबर लिखें" required />
+              </div>
+              <div class="field">
+                <label for="serviceAmount">राशि (₹) *</label>
+                <input id="serviceAmount" type="number" min="1" step="1" placeholder="जैसे: 350" required />
+              </div>
+            </div>
+            <button id="serviceSubmitBtn" class="btn btn-teal" type="submit">मेडिसिन (दवाइयाँ) ऑर्डर जोड़ें</button>
+          </form>
+
+          <div id="serviceOrdersList" class="list-box"></div>
+        </section>
+
+        <section class="card section-block" data-section="admin" id="adminSection">
+          <div class="card-header">
+            <h2 class="card-title">एडमिन व पेमेंट हिसाब (सीधा खुला पैनल)</h2>
+            <span class="badge badge-ok">बिना लॉक सक्रिय</span>
+          </div>
+
+          <div class="note-box">
+            <strong>असली लेनदेन सुरक्षा नोट:</strong> यह पैनल ऑर्डर, जोड़ने, निकालने और लोगों को दिए गए पैसों का स्पष्ट हिसाब रखने के लिए है। असली बैंक/UPI मनी ट्रांसफ़र चलाने के लिए सुरक्षित सर्वर बैकएंड और प्रमाणित पेमेंट गेटवे (जैसे Razorpay / Cashfree / UPI Gateway) जोड़ना ज़रूरी है।
+          </div>
+
+          <div class="hisab-stats">
+            <div class="hisab-box">
+              <small>कुल जोड़ा गया (+)</small>
+              <strong id="hisabAdded">₹0</strong>
+            </div>
+            <div class="hisab-box">
+              <small>कुल निकासी (-)</small>
+              <strong id="hisabWithdrawn">₹0</strong>
+            </div>
+            <div class="hisab-box">
+              <small>लोगों तक पहुँचाया</small>
+              <strong id="hisabPayouts">₹0</strong>
+            </div>
+            <div class="hisab-box">
+              <small>मौजूदा हिसाब शेष</small>
+              <strong id="hisabBalance">₹0</strong>
+            </div>
+          </div>
+
+          <form id="paymentForm" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label for="paymentType">हिसाब का प्रकार *</label>
+                <select id="paymentType">
+                  <option value="add">पेमेंट जोड़ें (+)</option>
+                  <option value="withdraw">पेमेंट निकालें (-)</option>
+                  <option value="payout">लोगों/ड्राइवर तक पहुँचाएं (-)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="paymentPerson">व्यक्ति / खाता / माध्यम *</label>
+                <input id="paymentPerson" type="text" placeholder="जैसे: राजेश ड्राइवर / गल्ला जमा" required />
+              </div>
+              <div class="field">
+                <label for="paymentAmount">राशि (₹) *</label>
+                <input id="paymentAmount" type="number" min="1" step="1" placeholder="जैसे: 500" required />
+              </div>
+              <div class="field">
+                <label for="paymentNote">टिप्पणी / रेफ़रेंस</label>
+                <input id="paymentNote" type="text" placeholder="जैसे: राइड या ऑर्डर नंबर" />
+              </div>
+            </div>
+            <button class="btn btn-primary" type="submit">हिसाब में दर्ज करें</button>
+          </form>
+
+          <div id="paymentsList" class="list-box"></div>
+        </section>
+
+        <section class="card section-block" data-section="ai" id="aiGuideSection">
+          <div class="card-header">
+            <h2 class="card-title">AI गाइड (सहायक — केवल मार्गदर्शन)</h2>
+            <span class="badge badge-warn">रीड-ओनली सहायक</span>
+          </div>
+
+          <p style="margin-top:0; font-size:13.5px; color:var(--muted);">
+            यह AI गाइड आपको ऐप चलाने, ड्राइवर जोड़ने, ऑर्डर संभालने और QR भुगतान समझाने में मदद करता है। यह अपने आप किसी भी एडमिन या पेमेंट रिकॉर्ड में कोई बदलाव नहीं करता।
+          </p>
+
+          <div class="ai-chips">
+            <button type="button" class="btn btn-soft btn-sm ai-quick-btn" data-q="ग्राहक को QR पेमेंट कैसे दिखाएं?">QR पेमेंट कैसे करें?</button>
+            <button type="button" class="btn btn-soft btn-sm ai-quick-btn" data-q="नया ड्राइवर और राइड स्टेटस कैसे जोड़ें?">ड्राइवर कैसे जोड़ें?</button>
+            <button type="button" class="btn btn-soft btn-sm ai-quick-btn" data-q="Firebase में लाइव डेटा कैसे शुरू करें?">Firebase लाइव कैसे करें?</button>
+            <button type="button" class="btn btn-soft btn-sm ai-quick-btn" data-q="एडमिन हिसाब और सुरक्षा नोट समझाओ">एडमिन हिसाब समझाओ</button>
+          </div>
+
+          <form id="aiGuideForm" novalidate>
+            <div class="form-grid">
+              <div class="field" style="grid-column: 1 / -1;">
+                <label for="aiQuestionInput">अपना सवाल पूछें</label>
+                <input id="aiQuestionInput" type="text" placeholder="जैसे: खाना या दवाई का नया ऑर्डर कैसे डालें?" />
+              </div>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+              <button class="btn btn-teal" type="submit">AI गाइड से पूछें</button>
+              <button id="speakGuideBtn" class="btn btn-soft" type="button">बोलकर सुनें</button>
+              <button id="stopSpeakBtn" class="btn btn-soft" type="button">बोलना रोकें</button>
+            </div>
+          </form>
+
+          <div id="aiReplyBox" class="ai-reply-box">
+            <strong>AI गाइड:</strong> नमस्ते! मैं अपना साथी गाइड हूँ। ऊपर दिए बटन दबाएं या अपना सवाल लिखें—मैं आसान हिंदी में जवाब दूंगा और बोलकर भी बताऊंगा।
+          </div>
+
+          <div id="messagesList" class="list-box"></div>
+        </section>
+      </div>
+
+      <div class="stack">
+        <section class="card section-block" data-section="drivers" id="driversSection">
+          <div class="card-header">
+            <h2 class="card-title">गाड़ी चलाने वाले (ड्राइवर)</h2>
+            <span id="driversCountTag" class="count-tag">0 ड्राइवर</span>
+          </div>
+
+          <form id="driverForm" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label for="driverName">ड्राइवर का नाम *</label>
+                <input id="driverName" type="text" placeholder="जैसे: राजू यादव" required />
+              </div>
+              <div class="field">
+                <label for="driverPhone">मोबाइल नंबर *</label>
+                <input id="driverPhone" type="tel" placeholder="जैसे: 9876543210" required />
+              </div>
+              <div class="field">
+                <label for="driverVehicle">गाड़ी का नाम व प्रकार *</label>
+                <input id="driverVehicle" type="text" placeholder="जैसे: दिल्ली ऑटो / बाइक / टैक्सी" required />
+              </div>
+              <div class="field">
+                <label for="driverPlate">गाड़ी नंबर *</label>
+                <input id="driverPlate" type="text" placeholder="जैसे: DL-1R-4421" required />
+              </div>
+              <div class="field">
+                <label for="driverStatus">उपलब्ध / राइड स्थिति</label>
+                <select id="driverStatus">
+                  <option value="उपलब्ध (Available)">उपलब्ध (Available)</option>
+                  <option value="राइड पर (On Ride)">राइड पर (On Ride)</option>
+                  <option value="ऑफ़लाइन (Offline)">ऑफ़लाइन (Offline)</option>
+                </select>
+              </div>
+            </div>
+            <button class="btn btn-primary" type="submit" style="width:100%;">नया ड्राइवर जोड़ें</button>
+          </form>
+
+          <div id="driversList" class="list-box"></div>
+        </section>
+
+        <section class="card section-block" data-section="admin" id="qrSection">
+          <div class="card-header">
+            <h2 class="card-title">ग्राहक भुगतान QR बॉक्स</h2>
+            <span class="badge badge-ok">स्कैन और पे</span>
+          </div>
+
+          <div id="apna-saathi-qr-box">
+            <div style="font-weight:800; font-size:16px; color:var(--primary-dark);">
+              पैसे भेजने के लिए यह QR स्कैन करें
+            </div>
+            <div class="qr-img-wrap">
+              <img
+                id="qrImageEl"
+                src="1797360375577.jpg"
+                alt="अपना साथी भुगतान QR कोड"
+                onerror="this.style.display='none'; document.getElementById('qrFallbackMsg').style.display='block';"
+              />
+              <div id="qrFallbackMsg" style="display:none; padding:18px 8px; font-size:13px; color:var(--muted);">
+                QR इमेज (<code>1797360375577.jpg</code>) इस <code>index.html</code> फ़ाइल के पास रखें ताकि वह तुरंत दिखे।
+              </div>
+            </div>
+            <div class="qr-steps">
+              <strong>ग्राहकों के लिए हिंदी निर्देश:</strong>
+              <ol>
+                <li>अपने PhonePe, Google Pay, Paytm या किसी भी UPI ऐप से ऊपर दिया गया QR कोड स्कैन करें।</li>
+                <li>ऑर्डर या राइड की सही राशि (₹) भरकर भुगतान पूरा करें।</li>
+                <li>भुगतान सफल होने के बाद रसीद / UTR नंबर दुकानदार, ड्राइवर या एडमिन को दिखाएं।</li>
+              </ol>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // 1. FIREBASE CONFIGURATION (लाइव सिंक के लिए यहाँ अपनी जानकारी भरें)
+    const firebaseConfig = {
+      apiKey: "",
+      authDomain: "",
+      databaseURL: "",
+      projectId: "",
+      storageBucket: "",
+      messagingSenderId: "",
+      appId: ""
+    };
+
+    const PATHS = {
+      drivers: "drivers",
+      foodOrders: "foodOrders",
+      serviceOrders: "serviceOrders",
+      payments: "payments",
+      messages: "messages"
+    };
+
+    const CATEGORY_LABELS = {
+      medicine: "मेडिसिन (दवाइयाँ)",
+      clothes: "कपड़े",
+      essentials: "अन्य ज़रूरी सामान"
+    };
+
+    const STORAGE_KEY = "apna_saathi_live_store_v1";
+
+    function createDefaultData() {
+      const now = Date.now();
+      return {
+        drivers: {
+          "DRV-101": {
+            id: "DRV-101",
+            name: "राजेश कुमार",
+            phone: "9811002211",
+            vehicle: "दिल्ली ग्रीन-येलो ऑटो",
+            plate: "DL-1R-4412",
+            status: "उपलब्ध (Available)",
+            updatedAt: now - 300000
+          },
+          "DRV-102": {
+            id: "DRV-102",
+            name: "विकास शर्मा",
+            phone: "9811003344",
+            vehicle: "बाइक डिलीवरी राइडर",
+            plate: "DL-3S-8820",
+            status: "राइड पर (On Ride)",
+            updatedAt: now - 180000
+          }
+        },
+        foodOrders: {
+          "FOOD-201": {
+            id: "FOOD-201",
+            customerName: "अमित वर्मा",
+            customerPhone: "9899112233",
+            hotelName: "अपना दिल्ली ढाबा",
+            items: "2x घर जैसी थाली, 2x मसाला चाय",
+            address: "कनॉट प्लेस ब्लॉक बी",
+            amount: 340,
+            status: "नया ऑर्डर",
+            updatedAt: now - 240000
+          }
+        },
+        serviceOrders: {
+          "SRV-301": {
+            id: "SRV-301",
+            category: "medicine",
+            categoryLabel: CATEGORY_LABELS.medicine,
+            customerName: "सुनीता गुप्ता",
+            itemName: "बुखार राहत किट व ORS पैक",
+            address: "लक्ष्मी नगर, गली 2 (9810223344)",
+            amount: 195,
+            status: "नया ऑर्डर",
+            updatedAt: now - 150000
+          },
+          "SRV-302": {
+            id: "SRV-302",
+            category: "clothes",
+            categoryLabel: CATEGORY_LABELS.clothes,
+            customerName: "रोहित मीणा",
+            itemName: "कॉटन कुर्ता सेट (L)",
+            address: "चाँदनी चौक मेन रोड (9810556677)",
+            amount: 549,
+            status: "पैक हो रहा है",
+            updatedAt: now - 90000
+          }
+        },
+        payments: {
+          "PAY-401": {
+            id: "PAY-401",
+            type: "add",
+            person: "गल्ला प्रारंभिक जमा",
+            amount: 1500,
+            note: "शुरुआती नकद / QR संग्रह",
+            updatedAt: now - 500000
+          }
+        },
+        messages: {
+          "MSG-501": {
+            id: "MSG-501",
+            question: "ऐप कैसे शुरू करें?",
+            answer: "आप सीधे ड्राइवर, खाना, दवाइयाँ, कपड़े, QR भुगतान और एडमिन हिसाब सेक्शन का उपयोग कर सकते हैं।",
+            updatedAt: now - 600000
+          }
+        }
+      };
+    }
+
+    const appState = {
+      isFirebaseMode: false,
+      activeCategory: "medicine",
+      activeSectionFilter: "all",
+      data: loadLocalData(),
+      fb: null
+    };
+
+    function loadLocalData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return createDefaultData();
+        const parsed = JSON.parse(raw);
+        return {
+          drivers: parsed.drivers || {},
+          foodOrders: parsed.foodOrders || {},
+          serviceOrders: parsed.serviceOrders || {},
+          payments: parsed.payments || {},
+          messages: parsed.messages || {}
+        };
+      } catch (err) {
+        console.warn("Local storage read fallback:", err);
+        return createDefaultData();
+      }
+    }
+
+    function saveLocalData() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState.data));
+      } catch (err) {
+        showError("लोकल सेव करने में त्रुटि: " + err.message);
+      }
+    }
+
+    function isFirebaseConfigured() {
+      const requiredKeys = ["apiKey", "databaseURL", "projectId", "appId"];
+      return requiredKeys.every((key) => {
+        const val = String(firebaseConfig[key] || "").trim();
+        return val.length > 0 && !val.startsWith("YOUR_");
+      });
+    }
+
+    const connectionPill = document.getElementById("connectionPill");
+    const syncStatusPill = document.getElementById("syncStatusPill");
+    const configBanner = document.getElementById("configBanner");
+    const toastBanner = document.getElementById("toastBanner");
+    const errorBanner = document.getElementById("errorBanner");
+    let toastTimer = null;
+
+    function showToast(msg) {
+      toastBanner.textContent = msg;
+      toastBanner.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastBanner.classList.remove("show"), 3600);
+    }
+
+    function showError(msg) {
+      if (!msg) {
+        errorBanner.classList.remove("show");
+        errorBanner.textContent = "";
+        return;
+      }
+      errorBanner.textContent = msg;
+      errorBanner.classList.add("show");
+    }
+
+    function setSyncStatus(text, tone) {
+      syncStatusPill.textContent = text;
+      syncStatusPill.className = "pill " + (
+        tone === "live" ? "pill-live" : tone === "error" ? "pill-error" : "pill-local"
+      );
+    }
+
+    function makeId(prefix) {
+      const rand = Math.floor(1000 + Math.random() * 9000);
+      return `${prefix}-${Date.now().toString().slice(-5)}${rand}`;
+    }
+
+    function formatTime(ts) {
+      const n = Number(ts);
+      if (!n || Number.isNaN(n)) return "अभी";
+      return new Date(n).toLocaleString("hi-IN", {
+        day: "2-digit",
+        month: "short",
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+    }
+
+    function el(tag, className, text) {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (text !== undefined && text !== null) node.textContent = String(text);
+      return node;
+    }
+
+    function sortedValues(mapObj) {
+      return Object.values(mapObj || {}).sort((a, b) => (Number(b.updatedAt) || 0) - (Number(a.updatedAt) || 0));
+    }
+
+    async function writeRecord(collectionPath, recordId, payload, successMsg) {
+      showError("");
+      const recordWithMeta = {
+        ...payload,
+        id: recordId,
+        updatedAt: Date.now()
+      };
+
+      if (appState.isFirebaseMode && appState.fb) {
+        try {
+          setSyncStatus("Firebase में सेव हो रहा है...", "local");
+          const { db, ref, set, serverTimestamp } = appState.fb;
+          const targetRef = ref(db, `${collectionPath}/${recordId}`);
+          await set(targetRef, {
+            ...recordWithMeta,
+            serverUpdatedAt: serverTimestamp()
+          }).catch((err) => {
+            throw err;
+          });
+          setSyncStatus("Firebase सिंक सफल", "live");
+          showToast(successMsg + " (Firebase में सेव)");
+          return true;
+        } catch (err) {
+          console.error("Firebase write error:", err);
+          setSyncStatus("Firebase लिखने में त्रुटि", "error");
+          showError(`Firebase में डेटा भेजने में त्रुटि (${collectionPath}): ${err.message || err}`);
+          return false;
+        }
+      } else {
+        try {
+          appState.data[collectionPath] = appState.data[collectionPath] || {};
+          appState.data[collectionPath][recordId] = recordWithMeta;
+          saveLocalData();
+          renderAll();
+          setSyncStatus("लोकल सेव सफल", "local");
+          showToast(successMsg + " (लोकल मोड)");
+          return true;
+        } catch (err) {
+          showError("लोकल डेटा सेव त्रुटि: " + (err.message || err));
+          return false;
+        }
+      }
+    }
+
+    async function pushRecord(collectionPath, prefix, payload, successMsg) {
+      if (appState.isFirebaseMode && appState.fb) {
+        try {
+          setSyncStatus("Firebase में भेजा जा रहा है...", "local");
+          const { db, ref, push, set, serverTimestamp } = appState.fb;
+          const listRef = ref(db, collectionPath);
+          const newRef = push(listRef);
+          const recordId = newRef.key || makeId(prefix);
+          await set(newRef, {
+            ...payload,
+            id: recordId,
+            updatedAt: Date.now(),
+            serverUpdatedAt: serverTimestamp()
+          }).catch((err) => {
+            throw err;
+          });
+          setSyncStatus("Firebase सिंक सफल", "live");
+          showToast(successMsg + " (Firebase में सेव)");
+          return true;
+        } catch (err) {
+          console.error("Firebase push error:", err);
+          setSyncStatus("Firebase लिखने में त्रुटि", "error");
+          showError(`Firebase में नया डेटा जोड़ने में त्रुटि (${collectionPath}): ${err.message || err}`);
+          return false;
+        }
+      } else {
+        const recordId = makeId(prefix);
+        return writeRecord(collectionPath, recordId, payload, successMsg);
+      }
+    }
+
+    async function updateRecordFields(collectionPath, recordId, fields, successMsg) {
+      showError("");
+      const patch = {
+        ...fields,
+        updatedAt: Date.now()
+      };
+
+      if (appState.isFirebaseMode && appState.fb) {
+        try {
+          setSyncStatus("Firebase अपडेट हो रहा है...", "local");
+          const { db, ref, update, serverTimestamp } = appState.fb;
+          await update(ref(db, `${collectionPath}/${recordId}`), {
+            ...patch,
+            serverUpdatedAt: serverTimestamp()
+          }).catch((err) => {
+            throw err;
+          });
+          setSyncStatus("Firebase अपडेट सफल", "live");
+          showToast(successMsg + " (Firebase लाइव अपडेट)");
+          return true;
+        } catch (err) {
+          console.error("Firebase update error:", err);
+          setSyncStatus("Firebase अपडेट त्रुटि", "error");
+          showError(`Firebase अपडेट करने में त्रुटि (${collectionPath}/${recordId}): ${err.message || err}`);
+          return false;
+        }
+      } else {
+        try {
+          if (appState.data[collectionPath] && appState.data[collectionPath][recordId]) {
+            appState.data[collectionPath][recordId] = {
+              ...appState.data[collectionPath][recordId],
+              ...patch
+            };
+            saveLocalData();
+            renderAll();
+            setSyncStatus("लोकल अपडेट सफल", "local");
+            showToast(successMsg + " (लोकल मोड)");
+            return true;
+          }
+          showError("रिकॉर्ड नहीं मिला: " + recordId);
+          return false;
+        } catch (err) {
+          showError("लोकल अपडेट त्रुटि: " + (err.message || err));
+          return false;
+        }
+      }
+    }
+
+    async function initFirebaseIfConfigured() {
+      if (!isFirebaseConfigured()) {
+        appState.isFirebaseMode = false;
+        configBanner.classList.add("show");
+        connectionPill.textContent = "लोकल मोड सक्रिय";
+        connectionPill.className = "pill pill-local";
+        setSyncStatus("लोकल डेटा तैयार", "local");
+        renderAll();
+        return;
+      }
+
+      try {
+        setSyncStatus("Firebase से जुड़ रहे हैं...", "local");
+        const [appMod, dbMod] = await Promise.all([
+          import("https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js"),
+          import("https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js")
+        ]);
+
+        const fbApp = appMod.initializeApp(firebaseConfig);
+        const db = dbMod.getDatabase(fbApp);
+
+        appState.fb = {
+          db,
+          ref: dbMod.ref,
+          onValue: dbMod.onValue,
+          push: dbMod.push,
+          set: dbMod.set,
+          update: dbMod.update,
+          serverTimestamp: dbMod.serverTimestamp
+        };
+        appState.isFirebaseMode = true;
+        configBanner.classList.remove("show");
+        connectionPill.textContent = "Firebase लाइव जुड़ा हुआ";
+        connectionPill.className = "pill pill-live";
+        setSyncStatus("लाइव सिंक चालू", "live");
+
+        Object.values(PATHS).forEach((pathName) => {
+          const pathRef = dbMod.ref(db, pathName);
+          dbMod.onValue(
+            pathRef,
+            (snapshot) => {
+              const val = snapshot.val() || {};
+              appState.data[pathName] = val;
+              renderAll();
+              setSyncStatus("Firebase लाइव अपडेट प्राप्त", "live");
+            },
+            (err) => {
+              console.error(`Firebase listener error (${pathName}):`, err);
+              setSyncStatus("Firebase रीड त्रुटि", "error");
+              showError(`Firebase से ${pathName} पढ़ने में त्रुटि: ${err.message || err}`);
+            }
+          );
+        });
+      } catch (err) {
+        console.error("Firebase init failed, switching to Local Mode:", err);
+        appState.isFirebaseMode = false;
+        connectionPill.textContent = "लोकल मोड (Firebase त्रुटि)";
+        connectionPill.className = "pill pill-error";
+        setSyncStatus("लोकल फॉलबैक", "local");
+        showError("Firebase शुरू नहीं हो सका, ऐप लोकल मोड में चल रहा है: " + (err.message || err));
+        renderAll();
+      }
+    }
+
+    function renderDrivers() {
+      const listEl = document.getElementById("driversList");
+      const items = sortedValues(appState.data.drivers);
+      document.getElementById("driversCountTag").textContent = `${items.length} ड्राइवर`;
+      listEl.replaceChildren();
+
+      if (items.length === 0) {
+        listEl.appendChild(el("div", "empty-msg", "अभी कोई ड्राइवर नहीं जुड़ा है। ऊपर फ़ॉर्म से जोड़ें।"));
+        return;
+      }
+
+      items.forEach((d) => {
+        const card = el("div", "record-item");
+        const top = el("div", "record-top");
+        top.appendChild(el("span", "record-title", `${d.name || "ड्राइवर"} (${d.id || "-"})`));
+        const badgeClass = String(d.status || "").includes("उपलब्ध")
+          ? "badge badge-ok"
+          : String(d.status || "").includes("राइड")
+          ? "badge badge-warn"
+          : "badge badge-err";
+        top.appendChild(el("span", badgeClass, d.status || "उपलब्ध (Available)"));
+        card.appendChild(top);
+
+        const meta = el("div", "record-meta");
+        meta.appendChild(el("span", null, `गाड़ी: ${d.vehicle || "-"} (${d.plate || "-"})`));
+        meta.appendChild(el("span", null, `मोबाइल: ${d.phone || "-"}`));
+        meta.appendChild(el("span", null, `अपडेट: ${formatTime(d.updatedAt)}`));
+        card.appendChild(meta);
+
+        const actions = el("div", "record-actions");
+        const sel = el("select");
+        ["उपलब्ध (Available)", "राइड पर (On Ride)", "ऑफ़लाइन (Offline)"].forEach((st) => {
+          const opt = el("option", null, st);
+          opt.value = st;
+          if (st === d.status) opt.selected = true;
+          sel.appendChild(opt);
+        });
+        const updBtn = el("button", "btn btn-primary btn-sm", "स्थिति बदलें");
+        updBtn.type = "button";
+        updBtn.addEventListener("click", () => {
+          updateRecordFields(PATHS.drivers, d.id, { status: sel.value }, `ड्राइवर ${d.name} की स्थिति अपडेट हुई`);
+        });
+        actions.appendChild(sel);
+        actions.appendChild(updBtn);
+        card.appendChild(actions);
+
+        listEl.appendChild(card);
+      });
+    }
+
+    function renderFoodOrders() {
+      const listEl = document.getElementById("foodOrdersList");
+      const items = sortedValues(appState.data.foodOrders);
+      document.getElementById("foodCountTag").textContent = `${items.length} ऑर्डर`;
+      listEl.replaceChildren();
+
+      if (items.length === 0) {
+        listEl.appendChild(el("div", "empty-msg", "अभी कोई होटल/खाना ऑर्डर नहीं है।"));
+        return;
+      }
+
+      items.forEach((o) => {
+        const card = el("div", "record-item");
+        const top = el("div", "record-top");
+        top.appendChild(el("span", "record-title", `${o.hotelName || "होटल"} • ₹${o.amount || 0}`));
+        const badgeClass = o.status === "डिलीवर हुआ" ? "badge badge-ok" : "badge badge-warn";
+        top.appendChild(el("span", badgeClass, o.status || "नया ऑर्डर"));
+        card.appendChild(top);
+
+        card.appendChild(el("div", null, `आइटम: ${o.items || "-"}`));
+
+        const meta = el("div", "record-meta");
+        meta.appendChild(el("span", null, `ग्राहक: ${o.customerName || "-"} (${o.customerPhone || "-"})`));
+        meta.appendChild(el("span", null, `पता: ${o.address || "-"}`));
+        meta.appendChild(el("span", null, `समय: ${formatTime(o.updatedAt)}`));
+        card.appendChild(meta);
+
+        const actions = el("div", "record-actions");
+        const sel = el("select");
+        ["नया ऑर्डर", "तैयार हो रहा है", "रास्ते में है", "डिलीवर हुआ"].forEach((st) => {
+          const opt = el("option", null, st);
+          opt.value = st;
+          if (st === o.status) opt.selected = true;
+          sel.appendChild(opt);
+        });
+        const updBtn = el("button", "btn btn-primary btn-sm", "स्टेटस अपडेट करें");
+        updBtn.type = "button";
+        updBtn.addEventListener("click", () => {
+          updateRecordFields(PATHS.foodOrders, o.id, { status: sel.value }, `खाना ऑर्डर ${o.id} अपडेट हुआ`);
+        });
+        actions.appendChild(sel);
+        actions.appendChild(updBtn);
+        card.appendChild(actions);
+
+        listEl.appendChild(card);
+      });
+    }
+
+    function renderServiceOrders() {
+      const listEl = document.getElementById("serviceOrdersList");
+      const allItems = sortedValues(appState.data.serviceOrders);
+      const filtered = allItems.filter((item) => item.category === appState.activeCategory);
+      document.getElementById("serviceCountTag").textContent = `${filtered.length} (${CATEGORY_LABELS[appState.activeCategory]})`;
+      listEl.replaceChildren();
+
+      if (filtered.length === 0) {
+        listEl.appendChild(el("div", "empty-msg", `${CATEGORY_LABELS[appState.activeCategory]} श्रेणी में अभी कोई ऑर्डर नहीं है।`));
+        return;
+      }
+
+      filtered.forEach((s) => {
+        const card = el("div", "record-item");
+        const top = el("div", "record-top");
+        top.appendChild(el("span", "record-title", `${s.itemName || "सामान"} • ₹${s.amount || 0}`));
+        const badgeClass = s.status === "पहुँच गया" ? "badge badge-ok" : "badge badge-warn";
+        top.appendChild(el("span", badgeClass, s.status || "नया ऑर्डर"));
+        card.appendChild(top);
+
+        const meta = el("div", "record-meta");
+        meta.appendChild(el("span", null, `श्रेणी: ${s.categoryLabel || CATEGORY_LABELS[s.category] || "-"}`));
+        meta.appendChild(el("span", null, `ग्राहक: ${s.customerName || "-"}`));
+        meta.appendChild(el("span", null, `पता: ${s.address || "-"}`));
+        meta.appendChild(el("span", null, `समय: ${formatTime(s.updatedAt)}`));
+        card.appendChild(meta);
+
+        const actions = el("div", "record-actions");
+        const sel = el("select");
+        ["नया ऑर्डर", "पैक हो रहा है", "रास्ते में है", "पहुँच गया"].forEach((st) => {
+          const opt = el("option", null, st);
+          opt.value = st;
+          if (st === s.status) opt.selected = true;
+          sel.appendChild(opt);
+        });
+        const updBtn = el("button", "btn btn-teal btn-sm", "अपडेट करें");
+        updBtn.type = "button";
+        updBtn.addEventListener("click", () => {
+          updateRecordFields(PATHS.serviceOrders, s.id, { status: sel.value }, `सामान ऑर्डर ${s.id} अपडेट हुआ`);
+        });
+        actions.appendChild(sel);
+        actions.appendChild(updBtn);
+        card.appendChild(actions);
+
+        listEl.appendChild(card);
+      });
+    }
+
+    function renderPaymentsAndHisab() {
+      const listEl = document.getElementById("paymentsList");
+      const items = sortedValues(appState.data.payments);
+      listEl.replaceChildren();
+
+      let added = 0;
+      let withdrawn = 0;
+      let payouts = 0;
+
+      items.forEach((p) => {
+        const amt = Number(p.amount) || 0;
+        if (p.type === "add") added += amt;
+        else if (p.type === "withdraw") withdrawn += amt;
+        else if (p.type === "payout") payouts += amt;
+      });
+
+      const balance = added - withdrawn - payouts;
+      document.getElementById("hisabAdded").textContent = `₹${added}`;
+      document.getElementById("hisabWithdrawn").textContent = `₹${withdrawn}`;
+      document.getElementById("hisabPayouts").textContent = `₹${payouts}`;
+      document.getElementById("hisabBalance").textContent = `₹${balance}`;
+
+      if (items.length === 0) {
+        listEl.appendChild(el("div", "empty-msg", "अभी पेमेंट हिसाब में कोई प्रविष्टि नहीं है।"));
+        return;
+      }
+
+      items.forEach((p) => {
+        const card = el("div", "record-item");
+        const top = el("div", "record-top");
+        const typeLabel = p.type === "add"
+          ? "पेमेंट जोड़ा (+)"
+          : p.type === "withdraw"
+          ? "पेमेंट निकाला (-)"
+          : "लोगों तक पहुँचाया (-)";
+        const badgeClass = p.type === "add" ? "badge badge-ok" : "badge badge-warn";
+
+        top.appendChild(el("span", "record-title", `${p.person || "व्यक्ति"} • ₹${p.amount || 0}`));
+        top.appendChild(el("span", badgeClass, typeLabel));
+        card.appendChild(top);
+
+        const meta = el("div", "record-meta");
+        meta.appendChild(el("span", null, `ID: ${p.id || "-"}`));
+        if (p.note) meta.appendChild(el("span", null, `नोट: ${p.note}`));
+        meta.appendChild(el("span", null, `समय: ${formatTime(p.updatedAt)}`));
+        card.appendChild(meta);
+
+        listEl.appendChild(card);
+      });
+    }
+
+    function renderMessages() {
+      const listEl = document.getElementById("messagesList");
+      const items = sortedValues(appState.data.messages).slice(0, 5);
+      listEl.replaceChildren();
+
+      items.forEach((m) => {
+        const card = el("div", "record-item");
+        card.appendChild(el("div", "record-title", `सवाल: ${m.question || "-"}`));
+        card.appendChild(el("div", null, `गाइड उत्तर: ${m.answer || "-"}`));
+        card.appendChild(el("div", "record-meta", `समय: ${formatTime(m.updatedAt)}`));
+        listEl.appendChild(card);
+      });
+    }
+
+    function renderAll() {
+      renderDrivers();
+      renderFoodOrders();
+      renderServiceOrders();
+      renderPaymentsAndHisab();
+      renderMessages();
+    }
+
+    document.getElementById("driverForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const name = document.getElementById("driverName").value.trim();
+      const phone = document.getElementById("driverPhone").value.trim();
+      const vehicle = document.getElementById("driverVehicle").value.trim();
+      const plate = document.getElementById("driverPlate").value.trim().toUpperCase();
+      const status = document.getElementById("driverStatus").value;
+
+      if (!name || phone.length < 8 || !vehicle || !plate) {
+        showError("कृपया ड्राइवर का नाम, मान्य मोबाइल नंबर, गाड़ी और गाड़ी नंबर भरें।");
+        return;
+      }
+
+      const ok = await pushRecord(
+        PATHS.drivers,
+        "DRV",
+        { name, phone, vehicle, plate, status },
+        `नया ड्राइवर "${name}" जोड़ा गया`
+      );
+      if (ok) e.target.reset();
+    });
+
+    document.getElementById("foodOrderForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const customerName = document.getElementById("foodCustomerName").value.trim();
+      const customerPhone = document.getElementById("foodCustomerPhone").value.trim();
+      const hotelName = document.getElementById("foodHotelName").value.trim();
+      const items = document.getElementById("foodItems").value.trim();
+      const address = document.getElementById("foodAddress").value.trim();
+      const amount = Number(document.getElementById("foodAmount").value);
+
+      if (!customerName || customerPhone.length < 8 || !hotelName || !items || !address || !Number.isFinite(amount) || amount <= 0) {
+        showError("कृपया ग्राहक नाम, नंबर, होटल, खाना, पता और शून्य से अधिक सही राशि (₹) भरें।");
+        return;
+      }
+
+      const ok = await pushRecord(
+        PATHS.foodOrders,
+        "FOOD",
+        { customerName, customerPhone, hotelName, items, address, amount, status: "नया ऑर्डर" },
+        `खाना ऑर्डर (${customerName}) जोड़ा गया`
+      );
+      if (ok) e.target.reset();
+    });
+
+    document.querySelectorAll(".category-buttons [data-cat]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        appState.activeCategory = btn.dataset.cat;
+        document.querySelectorAll(".category-buttons [data-cat]").forEach((b) => {
+          b.classList.toggle("active-cat", b === btn);
+        });
+        const label = CATEGORY_LABELS[appState.activeCategory];
+        document.getElementById("serviceCategoryLabel").value = label;
+        document.getElementById("serviceSubmitBtn").textContent = `${label} ऑर्डर जोड़ें`;
+        renderServiceOrders();
+      });
+    });
+
+    document.getElementById("serviceOrderForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const category = appState.activeCategory;
+      const categoryLabel = CATEGORY_LABELS[category];
+      const customerName = document.getElementById("serviceCustomerName").value.trim();
+      const itemName = document.getElementById("serviceItemName").value.trim();
+      const address = document.getElementById("serviceAddress").value.trim();
+      const amount = Number(document.getElementById("serviceAmount").value);
+
+      if (!customerName || !itemName || !address || !Number.isFinite(amount) || amount <= 0) {
+        showError("कृपया ग्राहक का नाम, सामान विवरण, पता और शून्य से अधिक सही राशि (₹) भरें।");
+        return;
+      }
+
+      const ok = await pushRecord(
+        PATHS.serviceOrders,
+        "SRV",
+        { category, categoryLabel, customerName, itemName, address, amount, status: "नया ऑर्डर" },
+        `${categoryLabel} ऑर्डर जोड़ा गया`
+      );
+      if (ok) {
+        e.target.reset();
+        document.getElementById("serviceCategoryLabel").value = categoryLabel;
+      }
+    });
+
+    document.getElementById("paymentForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const type = document.getElementById("paymentType").value;
+      const person = document.getElementById("paymentPerson").value.trim();
+      const amount = Number(document.getElementById("paymentAmount").value);
+      const note = document.getElementById("paymentNote").value.trim();
+
+      if (!person || !Number.isFinite(amount) || amount <= 0) {
+        showError("कृपया व्यक्ति/माध्यम का नाम और शून्य से अधिक सही राशि (₹) भरें।");
+        return;
+      }
+
+      const ok = await pushRecord(
+        PATHS.payments,
+        "PAY",
+        { type, person, amount, note },
+        "पेमेंट हिसाब में प्रविष्टि दर्ज हो गई"
+      );
+      if (ok) e.target.reset();
+    });
+
+    document.querySelectorAll(".nav-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const filter = btn.dataset.filter;
+        appState.activeSectionFilter = filter;
+        document.querySelectorAll(".nav-btn").forEach((b) => b.classList.toggle("active", b === btn));
+        document.querySelectorAll(".section-block").forEach((sec) => {
+          const show = filter === "all" || sec.dataset.section === filter;
+          sec.classList.toggle("hidden-section", !show);
+        });
+      });
+    });
+
+    function buildAiGuideAnswer(question) {
+      const q = question.toLowerCase();
+      if (q.includes("qr") || q.includes("पेमेंट") || q.includes("पैसा") || q.includes("भुगतान")) {
+        return "ग्राहकों को पैसे भेजने के लिए #apna-saathi-qr-box में QR कोड (1797360375577.jpg) और हिंदी निर्देश दिखते हैं। ग्राहक UPI से भुगतान करके UTR/स्क्रीनशॉट दिखा सकते हैं।";
+      }
+      if (q.includes("ड्राइवर") || q.includes("गाड़ी") || q.includes("राइड")) {
+        return "दाईं तरफ 'गाड़ी चलाने वाले (ड्राइवर)' सेक्शन में नाम, मोबाइल, गाड़ी और नंबर भरकर 'नया ड्राइवर जोड़ें' दबाएं। सूची से आप एक क्लिक में उपलब्ध/राइड स्थिति बदल सकते हैं।";
+      }
+      if (q.includes("होटल") || q.includes("खाना") || q.includes("ऑर्डर")) {
+        return "'होटल व खाना ऑर्डर' सेक्शन में ग्राहक व होटल विवरण डालें। वहीं 'ज़रूरी सामान' में मेडिसिन (दवाइयाँ), कपड़े और अन्य ज़रूरी सामान के अलग बटन दिए गए हैं।";
+      }
+      if (q.includes("firebase") || q.includes("लाइव") || q.includes("सिंक")) {
+        return "लाइव सिंक के लिए कोड के अंदर firebaseConfig में अपना apiKey, databaseURL, projectId और appId भरें। इसके बाद drivers, foodOrders, serviceOrders, payments और messages पाथ पर लाइव सिंक शुरू हो जाएगा।";
+      }
+      if (q.includes("एडमिन") || q.includes("हिसाब")) {
+        return "एडमिन व पेमेंट हिसाब पैनल बिना किसी लॉक के सीधे खुलता है। यहाँ पेमेंट जोड़ने, निकालने और लोगों को भुगतान का हिसाब दिखता है। असली बैंक/UPI ट्रांसफ़र के लिए सुरक्षित बैकएंड और पेमेंट गेटवे ज़रूरी है।";
+      }
+      return "मैं अपना साथी AI गाइड हूँ। आप ऊपर के बटन से गाड़ी/ड्राइवर, होटल खाना, मेडिसिन/कपड़े/सामान, QR बॉक्स और एडमिन हिसाब को आसानी से चला सकते हैं। मैं एडमिन या पेमेंट रिकॉर्ड में अपने आप कोई बदलाव नहीं करता।";
+    }
+
+    function speakHindi(text) {
+      if (!("speechSynthesis" in window)) {
+        showError("इस ब्राउज़र में बोलकर सुनाने (Speech Synthesis) की सुविधा उपलब्ध नहीं है।");
+        return;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = "hi-IN";
+        utter.rate = 0.96;
+        window.speechSynthesis.speak(utter);
+      } catch (err) {
+        showError("आवाज़ चलाने में समस्या: " + err.message);
+      }
+    }
+
+    async function handleAiGuideQuery(questionText) {
+      const cleanQ = String(questionText || "").trim();
+      if (!cleanQ) {
+        showError("कृपया AI गाइड से पूछने के लिए कोई सवाल लिखें या बटन चुनें।");
+        return;
+      }
+      showError("");
+      const answer = buildAiGuideAnswer(cleanQ);
+      const replyBox = document.getElementById("aiReplyBox");
+      replyBox.replaceChildren();
+      const strong = el("strong", null, "AI गाइड उत्तर: ");
+      replyBox.appendChild(strong);
+      replyBox.appendChild(document.createTextNode(answer));
+
+      await pushRecord(
+        PATHS.messages,
+        "MSG",
+        { question: cleanQ, answer, source: "ai_guide_readonly" },
+        "AI गाइड का जवाब तैयार है"
+      );
+    }
+
+    document.getElementById("aiGuideForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const input = document.getElementById("aiQuestionInput");
+      await handleAiGuideQuery(input.value);
+      input.value = "";
+    });
+
+    document.querySelectorAll(".ai-quick-btn").forEach((btn) => {
+      btn.addEventListener("click", () => handleAiGuideQuery(btn.dataset.q));
+    });
+
+    document.getElementById("speakGuideBtn").addEventListener("click", () => {
+      const text = document.getElementById("aiReplyBox").textContent || "";
+      speakHindi(text);
+    });
+
+    document.getElementById("stopSpeakBtn").addEventListener("click", () => {
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+    });
+
+    initFirebaseIfConfigured();
+  </script>
+</body>
+</html>

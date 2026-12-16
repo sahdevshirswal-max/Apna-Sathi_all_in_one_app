@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apna Saathi — Admin &amp; Live Operations Portal</title>
+  <style>
+    :root {
+      --bg: #f3f5f8;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #1a73e8;
+      --primary-hover: #1557b0;
+      --success-bg: #dcfce7;
+      --success-text: #166534;
+      --warn-bg: #fef3c7;
+      --warn-text: #92400e;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --danger-text: #991b1b;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 16px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .brand p {
+      margin: 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 20px auto;
+      padding: 0 16px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+    }
+
+    .auth-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: #e2e8f0;
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      background: #cbd5e1;
+    }
+
+    .btn-danger {
+      background: var(--danger-bg);
+      color: var(--danger-text);
+    }
+
+    .btn-danger:hover {
+      background: #fecaca;
+    }
+
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 13px;
+      border-radius: 8px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .badge-success {
+      background: var(--success-bg);
+      color: var(--success-text);
+    }
+
+    .badge-warn {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+    }
+
+    .badge-danger {
+      background: var(--danger-bg);
+      color: var(--danger-text);
+    }
+
+    .badge-neutral {
+      background: #e2e8f0;
+      color: #334155;
+    }
+
+    .banner {
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 14px;
+      display: none;
+    }
+
+    .banner.show {
+      display: block;
+    }
+
+    .banner-warn {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border: 1px solid #fcd34d;
+    }
+
+    .banner-error {
+      background: var(--danger-bg);
+      color: var(--danger-text);
+      border: 1px solid #fca5a5;
+    }
+
+    .banner-info {
+      background: #dbeafe;
+      color: #1e40af;
+      border: 1px solid #93c5fd;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+    }
+
+    .stat-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .stat-value {
+      font-size: 28px;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    input[type="text"],
+    select {
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 14px;
+      background: #fff;
+      color: var(--text);
+    }
+
+    .search-input {
+      min-width: 240px;
+      flex: 1;
+      max-width: 380px;
+    }
+
+    .item-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .item-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      background: var(--surface-alt);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .item-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .item-title {
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .item-meta {
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      padding-top: 6px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 28px 16px;
+      color: var(--muted);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      background: var(--surface-alt);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-logo">AS</div>
+        <div>
+          <h1>Apna Saathi — Admin Portal</h1>
+          <p id="dbBadgeText">Database: ai-studio-android-apnasaat-b95c98de-391b-4287-bfe8-7eb28edbcdee</p>
+        </div>
+      </div>
+
+      <div class="auth-row">
+        <span id="roleBadge" class="badge badge-neutral">Signed Out</span>
+        <button id="loginBtn" class="btn btn-primary" type="button">Google से साइन इन करें</button>
+        <button id="logoutBtn" class="btn btn-secondary hidden" type="button">साइन आउट</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="configWarningBanner" class="banner banner-warn">
+      <strong>कॉन्फ़िगरेशन आवश्यक:</strong> कृपया इस फ़ाइल में <code>firebaseConfig</code> के अंदर अपना Firebase Web App <code>apiKey</code> और <code>appId</code> भरें।
+    </div>
+
+    <div id="toastBanner" class="banner banner-info"></div>
+    <div id="errorBanner" class="banner banner-error"></div>
+
+    <section class="card">
+      <div class="auth-row">
+        <div>
+          <div id="userTitle" class="item-title">स्वागत है — Apna Saathi वेब पोर्टल</div>
+          <div id="statusText" style="font-size: 14px; color: var(--muted); margin-top: 4px;">
+            लाइव डेटा देखने के लिए Google खाते से साइन इन करें।
+          </div>
+        </div>
+        <div id="adminHintText" style="font-size: 13px; color: var(--muted);">
+          Super Admin ईमेल: <strong>vishalkingvishal653@gmail.com, sahdevshirswal@gmail.com</strong>
+        </div>
+      </div>
+    </section>
+
+    <section id="dashboardSection" class="hidden">
+      <div id="statsGrid" class="stats-grid" style="margin-bottom: 16px;">
+        <div class="stat-box">
+          <div class="stat-label">कुल यूज़र्स (Users)</div>
+          <div id="statUsers" class="stat-value">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">लॉक्ड ऐप्स (Locked)</div>
+          <div id="statLocked" class="stat-value">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">लाइव ऑर्डर (Orders)</div>
+          <div id="statOrders" class="stat-value">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">लाइव राइड (Rides)</div>
+          <div id="statRides" class="stat-value">0</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="tabs">
+          <button class="tab-btn active" data-tab="orders" type="button">Orders</button>
+          <button class="tab-btn" data-tab="rides" type="button">Rides</button>
+          <button id="usersTabBtn" class="tab-btn" data-tab="users" type="button">Users</button>
+          <button class="tab-btn" data-tab="share_logs" type="button">Share Logs</button>
+        </div>
+
+        <div id="tab-orders" class="tab-panel">
+          <div class="toolbar">
+            <input id="orderSearch" class="search-input" type="text" placeholder="ऑर्डर ID, दुकान, पता या ग्राहक खोजें..." />
+            <span id="ordersCountLabel" class="badge badge-neutral">0 orders</span>
+          </div>
+          <div id="ordersList" class="item-list"></div>
+        </div>
+
+        <div id="tab-rides" class="tab-panel hidden">
+          <div class="toolbar">
+            <input id="rideSearch" class="search-input" type="text" placeholder="राइड ID, पिकअप, ड्रॉप या ड्राइवर खोजें..." />
+            <span id="ridesCountLabel" class="badge badge-neutral">0 rides</span>
+          </div>
+          <div id="ridesList" class="item-list"></div>
+        </div>
+
+        <div id="tab-users" class="tab-panel hidden">
+          <div class="toolbar">
+            <input id="userSearch" class="search-input" type="text" placeholder="नाम, ईमेल या UID खोजें..." />
+            <span id="usersCountLabel" class="badge badge-neutral">0 users</span>
+          </div>
+          <div id="usersList" class="item-list"></div>
+        </div>
+
+        <div id="tab-share_logs" class="tab-panel hidden">
+          <div class="toolbar">
+            <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+              <label for="shareLogUserSelect" style="font-size:14px; font-weight:600;">यूज़र चुनें:</label>
+              <select id="shareLogUserSelect"></select>
+              <button id="loadAllShareLogsBtn" class="btn btn-secondary btn-sm hidden" type="button">
+                सभी यूज़र्स के Logs लोड करें
+              </button>
+            </div>
+            <span id="shareLogsCountLabel" class="badge badge-neutral">0 logs</span>
+          </div>
+          <div id="shareLogsList" class="item-list"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import {
+      getAuth,
+      GoogleAuthProvider,
+      signInWithPopup,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      doc,
+      getDoc,
+      getDocs,
+      setDoc,
+      updateDoc,
+      deleteDoc,
+      onSnapshot,
+      query,
+      where,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+    const ADMIN_EMAILS = [
+      "vishalkingvishal653@gmail.com",
+      "sahdevshirswal@gmail.com"
+    ];
+    const DATABASE_ID = "ai-studio-android-apnasaat-b95c98de-391b-4287-bfe8-7eb28edbcdee";
+
+    const ORDER_STATUSES = [
+      "PLACED",
+      "ACCEPTED_BY_SHOP",
+      "PREPARING",
+      "READY_FOR_PICKUP",
+      "OUT_FOR_DELIVERY",
+      "DELIVERED"
+    ];
+
+    const RIDE_STATUSES = [
+      "REQUESTED",
+      "DRIVER_ACCEPTED",
+      "DRIVER_ARRIVED",
+      "IN_PROGRESS",
+      "COMPLETED"
+    ];
+
+    // =========================================================================
+    // यहाँ अपना Firebase Web App कॉन्फ़िगरेशन भरें:
+    // Firebase Console -> Project Settings -> Your apps -> Add app (Web </>)
+    // =========================================================================
+    const firebaseConfig = {
+      apiKey: "YOUR_WEB_API_KEY",
+      authDomain: "gen-lang-client-0243661609.firebaseapp.com",
+      projectId: "gen-lang-client-0243661609",
+      storageBucket: "gen-lang-client-0243661609.firebasestorage.app",
+      messagingSenderId: "13774725428",
+      appId: "YOUR_WEB_APP_ID"
+    };
+
+    const configWarningBanner = document.getElementById("configWarningBanner");
+    if (
+      !firebaseConfig.apiKey ||
+      firebaseConfig.apiKey.startsWith("YOUR_") ||
+      !firebaseConfig.appId ||
+      firebaseConfig.appId.startsWith("YOUR_")
+    ) {
+      configWarningBanner.classList.add("show");
+    }
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    // नामित (Named) Firestore डेटाबेस से कनेक्शन
+    const db = getFirestore(app, DATABASE_ID);
+    const provider = new GoogleAuthProvider();
+    provider.setCustomParameters({ prompt: "select_account" });
+
+    // UI Elements
+    const loginBtn = document.getElementById("loginBtn");
+    const logoutBtn = document.getElementById("logoutBtn");
+    const roleBadge = document.getElementById("roleBadge");
+    const userTitle = document.getElementById("userTitle");
+    const statusText = document.getElementById("statusText");
+    const toastBanner = document.getElementById("toastBanner");
+    const errorBanner = document.getElementById("errorBanner");
+    const dashboardSection = document.getElementById("dashboardSection");
+    const usersTabBtn = document.getElementById("usersTabBtn");
+    const loadAllShareLogsBtn = document.getElementById("loadAllShareLogsBtn");
+
+    const statUsers = document.getElementById("statUsers");
+    const statLocked = document.getElementById("statLocked");
+    const statOrders = document.getElementById("statOrders");
+    const statRides = document.getElementById("statRides");
+
+    const orderSearch = document.getElementById("orderSearch");
+    const rideSearch = document.getElementById("rideSearch");
+    const userSearch = document.getElementById("userSearch");
+    const shareLogUserSelect = document.getElementById("shareLogUserSelect");
+
+    const ordersList = document.getElementById("ordersList");
+    const ridesList = document.getElementById("ridesList");
+    const usersList = document.getElementById("usersList");
+    const shareLogsList = document.getElementById("shareLogsList");
+
+    const ordersCountLabel = document.getElementById("ordersCountLabel");
+    const ridesCountLabel = document.getElementById("ridesCountLabel");
+    const usersCountLabel = document.getElementById("usersCountLabel");
+    const shareLogsCountLabel = document.getElementById("shareLogsCountLabel");
+
+    // App State
+    let activeUser = null;
+    let isSuperAdmin = false;
+    let unsubscribers = [];
+    let shareLogUnsubscriber = null;
+    let cachedOrders = [];
+    let cachedRides = [];
+    let cachedUsers = [];
+    let cachedShareLogs = [];
+    let toastTimer = null;
+
+    function showToast(message) {
+      toastBanner.textContent = message;
+      toastBanner.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastBanner.classList.remove("show"), 3500);
+    }
+
+    function showError(message) {
+      if (!message) {
+        errorBanner.classList.remove("show");
+        errorBanner.textContent = "";
+        return;
+      }
+      errorBanner.textContent = message;
+      errorBanner.classList.add("show");
+    }
+
+    function clearListeners() {
+      unsubscribers.forEach((unsub) => {
+        try { unsub(); } catch (_) {}
+      });
+      unsubscribers = [];
+      if (shareLogUnsubscriber) {
+        try { shareLogUnsubscriber(); } catch (_) {}
+        shareLogUnsubscriber = null;
+      }
+    }
+
+    function toMillis(ts) {
+      if (!ts) return 0;
+      if (typeof ts.toMillis === "function") return ts.toMillis();
+      if (ts instanceof Date) return ts.getTime();
+      return 0;
+    }
+
+    function formatTime(ts, fallbackText = "") {
+      if (!ts || typeof ts.toDate !== "function") return fallbackText || "अभी";
+      return ts.toDate().toLocaleString("en-IN", {
+        day: "2-digit",
+        month: "short",
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+    }
+
+    function el(tag, className, textContent) {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (textContent !== undefined && textContent !== null) {
+        node.textContent = String(textContent);
+      }
+      return node;
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.tab === tabName);
+      });
+      document.querySelectorAll(".tab-panel").forEach((panel) => {
+        panel.classList.toggle("hidden", panel.id !== `tab-${tabName}`);
+      });
+    }
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+
+    loginBtn.addEventListener("click", async () => {
+      showError("");
+      try {
+        await signInWithPopup(auth, provider);
+      } catch (err) {
+        showError("Google साइन-इन त्रुटि: " + (err.message || err));
+      }
+    });
+
+    logoutBtn.addEventListener("click", async () => {
+      showError("");
+      clearListeners();
+      await signOut(auth);
+    });
+
+    orderSearch.addEventListener("input", renderOrders);
+    rideSearch.addEventListener("input", renderRides);
+    userSearch.addEventListener("input", renderUsers);
+    shareLogUserSelect.addEventListener("change", () => {
+      const targetUid = shareLogUserSelect.value;
+      if (targetUid) subscribeShareLogs(targetUid);
+    });
+
+    loadAllShareLogsBtn.addEventListener("click", async () => {
+      if (!isSuperAdmin) return;
+      showError("");
+      if (shareLogUnsubscriber) {
+        shareLogUnsubscriber();
+        shareLogUnsubscriber = null;
+      }
+      try {
+        const allLogs = [];
+        for (const u of cachedUsers) {
+          const snap = await getDocs(collection(db, "users", u.id, "share_logs"));
+          snap.forEach((d) => {
+            allLogs.push({ id: d.id, ownerUid: u.id, ownerName: u.displayName || u.email || u.id, ...d.data() });
+          });
+        }
+        allLogs.sort((a, b) => toMillis(b.createdAt) - toMillis(a.createdAt));
+        cachedShareLogs = allLogs;
+        renderShareLogs();
+        showToast(`सभी यूज़र्स के ${allLogs.length} Share Logs लोड हो गए।`);
+      } catch (err) {
+        showError("Share Logs लोड करने में समस्या: " + err.message);
+      }
+    });
+
+    async function verifyAndBootstrapAdmin(user) {
+      const emailVerifiedBootstrapped =
+        Boolean(user.emailVerified) &&
+        Boolean(user.email) &&
+        ADMIN_EMAILS.includes(user.email.toLowerCase());
+
+      const adminRef = doc(db, "admins", user.uid);
+      try {
+        const adminSnap = await getDoc(adminRef);
+        if (adminSnap.exists()) return true;
+
+        if (emailVerifiedBootstrapped) {
+          await setDoc(adminRef, {
+            uid: user.uid,
+            email: user.email,
+            grantedBy: "web_bootstrap",
+            createdAt: serverTimestamp()
+          });
+          return true;
+        }
+      } catch (err) {
+        if (emailVerifiedBootstrapped) {
+          return true;
+        }
+        console.warn("Admin check skipped:", err.message);
+      }
+      return emailVerifiedBootstrapped;
+    }
+
+    function startLiveListeners(user, adminFlag) {
+      clearListeners();
+
+      // 1. Orders Listener
+      const ordersQuery = adminFlag
+        ? collection(db, "orders")
+        : query(collection(db, "orders"), where("customerId", "==", user.uid));
+
+      unsubscribers.push(
+        onSnapshot(
+          ordersQuery,
+          (snapshot) => {
+            const list = [];
+            snapshot.forEach((d) => list.push({ id: d.id, ...d.data() }));
+            list.sort((a, b) => toMillis(b.createdAt) - toMillis(a.createdAt));
+            cachedOrders = list;
+            renderOrders();
+            updateStats();
+          },
+          (err) => showError("Orders सुनने में त्रुटि: " + err.message)
+        )
+      );
+
+      // 2. Rides Listener
+      const ridesQuery = adminFlag
+        ? collection(db, "rides")
+        : query(collection(db, "rides"), where("customerId", "==", user.uid));
+
+      unsubscribers.push(
+        onSnapshot(
+          ridesQuery,
+          (snapshot) => {
+            const list = [];
+            snapshot.forEach((d) => list.push({ id: d.id, ...d.data() }));
+            list.sort((a, b) => toMillis(b.createdAt) - toMillis(a.createdAt));
+            cachedRides = list;
+            renderRides();
+            updateStats();
+          },
+          (err) => showError("Rides सुनने में त्रुटि: " + err.message)
+        )
+      );
+
+      // 3. Users Listener (Admin lists all users; regular user reads only own doc)
+      if (adminFlag) {
+        unsubscribers.push(
+          onSnapshot(
+            collection(db, "users"),
+            (snapshot) => {
+              const list = [];
+              snapshot.forEach((d) => list.push({ id: d.id, ...d.data() }));
+              list.sort((a, b) => toMillis(b.updatedAt) - toMillis(a.updatedAt));
+              cachedUsers = list;
+              populateShareLogUsers(list, user.uid);
+              renderUsers();
+              updateStats();
+            },
+            (err) => showError("Users सुनने में त्रुटि: " + err.message)
+          )
+        );
+      } else {
+        unsubscribers.push(
+          onSnapshot(
+            doc(db, "users", user.uid),
+            (snap) => {
+              cachedUsers = snap.exists() ? [{ id: snap.id, ...snap.data() }] : [];
+              populateShareLogUsers(cachedUsers, user.uid);
+              renderUsers();
+              updateStats();
+            },
+            (err) => showError("Profile सुनने में त्रुटि: " + err.message)
+          )
+        );
+      }
+
+      // 4. Default Share Logs subscription for signed-in user
+      subscribeShareLogs(user.uid);
+    }
+
+    function subscribeShareLogs(targetUid) {
+      if (shareLogUnsubscriber) {
+        try { shareLogUnsubscriber(); } catch (_) {}
+      }
+      const ownerRecord = cachedUsers.find((u) => u.id === targetUid);
+      const ownerLabel = ownerRecord ? (ownerRecord.displayName || ownerRecord.email || targetUid) : targetUid;
+
+      shareLogUnsubscriber = onSnapshot(
+        collection(db, "users", targetUid, "share_logs"),
+        (snapshot) => {
+          const list = [];
+          snapshot.forEach((d) => list.push({ id: d.id, ownerUid: targetUid, ownerName: ownerLabel, ...d.data() }));
+          list.sort((a, b) => toMillis(b.createdAt) - toMillis(a.createdAt));
+          cachedShareLogs = list;
+          renderShareLogs();
+        },
+        (err) => showError("Share Logs सुनने में त्रुटि: " + err.message)
+      );
+    }
+
+    function populateShareLogUsers(users, fallbackUid) {
+      const prev = shareLogUserSelect.value || fallbackUid;
+      shareLogUserSelect.replaceChildren();
+
+      const seen = new Set();
+      users.forEach((u) => {
+        seen.add(u.id);
+        const opt = el("option", null, `${u.displayName || "User"} (${u.email || u.id})`);
+        opt.value = u.id;
+        shareLogUserSelect.appendChild(opt);
+      });
+
+      if (!seen.has(fallbackUid)) {
+        const opt = el("option", null, `My Account (${fallbackUid})`);
+        opt.value = fallbackUid;
+        shareLogUserSelect.appendChild(opt);
+      }
+
+      shareLogUserSelect.value = seen.has(prev) ? prev : fallbackUid;
+    }
+
+    function updateStats() {
+      statUsers.textContent = String(cachedUsers.length);
+      statLocked.textContent = String(cachedUsers.filter((u) => Boolean(u.appLocked)).length);
+      statOrders.textContent = String(cachedOrders.length);
+      statRides.textContent = String(cachedRides.length);
+    }
+
+    function renderOrders() {
+      const q = orderSearch.value.trim().toLowerCase();
+      const filtered = cachedOrders.filter((o) => {
+        if (!q) return true;
+        return [o.id, o.customerName, o.shopName, o.deliveryAddress, o.itemsSummary, o.status]
+          .some((v) => String(v || "").toLowerCase().includes(q));
+      });
+
+      ordersCountLabel.textContent = `${filtered.length} orders`;
+      ordersList.replaceChildren();
+
+      if (filtered.length === 0) {
+        ordersList.appendChild(el("div", "empty-state", "कोई ऑर्डर रिकॉर्ड नहीं मिला।"));
+        return;
+      }
+
+      filtered.forEach((order) => {
+        const card = el("div", "item-card");
+        const header = el("div", "item-header");
+        header.appendChild(el("span", "item-title", `${order.id} • ${order.shopName || "Local Shop"} • ₹${order.totalInr || 0}`));
+
+        const badgeClass = order.status === "DELIVERED" ? "badge badge-success" : "badge badge-warn";
+        header.appendChild(el("span", badgeClass, order.status || "PLACED"));
+        card.appendChild(header);
+
+        card.appendChild(el("div", null, order.itemsSummary || ""));
+
+        const meta = el("div", "item-meta");
+        meta.appendChild(el("span", null, `ग्राहक: ${order.customerName || order.customerId}`));
+        meta.appendChild(el("span", null, `पता: ${order.deliveryAddress || "-"}`));
+        meta.appendChild(el("span", null, `पार्टनर: ${order.assignedPartnerName || "-"}`));
+        meta.appendChild(el("span", null, `समय: ${formatTime(order.createdAt, order.createdTimeText)}`));
+        card.appendChild(meta);
+
+        if (order.customerNote) {
+          card.appendChild(el("div", "item-meta", `नोट: ${order.customerNote}`));
+        }
+
+        const canEdit = isSuperAdmin || (order.status !== "DELIVERED");
+        if (canEdit) {
+          const controls = el("div", "controls-row");
+          const statusSelect = el("select");
+          ORDER_STATUSES.forEach((st) => {
+            const opt = el("option", null, st);
+            opt.value = st;
+            if (st === order.status) opt.selected = true;
+            statusSelect.appendChild(opt);
+          });
+
+          const partnerInput = el("input");
+          partnerInput.type = "text";
+          partnerInput.value = order.assignedPartnerName || "रवि कुमार (Delivery Partner)";
+          partnerInput.placeholder = "Delivery Partner Name";
+
+          const saveBtn = el("button", "btn btn-primary btn-sm", "अपडेट करें");
+          saveBtn.type = "button";
+          saveBtn.addEventListener("click", async () => {
+            try {
+              const safePartner = partnerInput.value.trim().slice(0, 120) || "Delivery Partner";
+              await updateDoc(doc(db, "orders", order.id), {
+                status: statusSelect.value,
+                assignedPartnerName: safePartner,
+                updatedAt: serverTimestamp()
+              });
+              showToast(`ऑर्डर ${order.id} अपडेट हो गया (${statusSelect.value})।`);
+            } catch (err) {
+              showError("ऑर्डर अपडेट त्रुटि: " + err.message);
+            }
+          });
+
+          controls.appendChild(statusSelect);
+          controls.appendChild(partnerInput);
+          controls.appendChild(saveBtn);
+
+          if (isSuperAdmin) {
+            const delBtn = el("button", "btn btn-danger btn-sm", "हटाएं");
+            delBtn.type = "button";
+            delBtn.addEventListener("click", async () => {
+              if (!confirm(`क्या आप ऑर्डर ${order.id} को हटाना चाहते हैं?`)) return;
+              try {
+                await deleteDoc(doc(db, "orders", order.id));
+                showToast(`ऑर्डर ${order.id} हटा दिया गया।`);
+              } catch (err) {
+                showError("ऑर्डर हटाने में त्रुटि: " + err.message);
+              }
+            });
+            controls.appendChild(delBtn);
+          }
+
+          card.appendChild(controls);
+        }
+
+        ordersList.appendChild(card);
+      });
+    }
+
+    function renderRides() {
+      const q = rideSearch.value.trim().toLowerCase();
+      const filtered = cachedRides.filter((r) => {
+        if (!q) return true;
+        return [r.id, r.customerName, r.pickupAddress, r.dropAddress, r.driverName, r.vehicleNumber, r.status]
+          .some((v) => String(v || "").toLowerCase().includes(q));
+      });
+
+      ridesCountLabel.textContent = `${filtered.length} rides`;
+      ridesList.replaceChildren();
+
+      if (filtered.length === 0) {
+        ridesList.appendChild(el("div", "empty-state", "कोई राइड अनुरोध नहीं मिला।"));
+        return;
+      }
+
+      filtered.forEach((ride) => {
+        const card = el("div", "item-card");
+        const header = el("div", "item-header");
+        header.appendChild(el("span", "item-title", `${ride.id} • ${ride.vehicleType || ""} • ₹${ride.estimatedFareInr || 0}`));
+
+        const badgeClass = ride.status === "COMPLETED" ? "badge badge-success" : "badge badge-warn";
+        header.appendChild(el("span", badgeClass, ride.status || "REQUESTED"));
+        card.appendChild(header);
+
+        card.appendChild(el("div", null, `${ride.pickupAddress || "-"} → ${ride.dropAddress || "-"}`));
+
+        const meta = el("div", "item-meta");
+        meta.appendChild(el("span", null, `यात्री: ${ride.customerName || ride.customerId}`));
+        meta.appendChild(el("span", null, `ड्राइवर: ${ride.driverName || "-"} (${ride.vehicleNumber || "-"})`));
+        meta.appendChild(el("span", null, `ETA: ${ride.etaMinutes || 5} min`));
+        meta.appendChild(el("span", null, `समय: ${formatTime(ride.createdAt, ride.createdTimeText)}`));
+        card.appendChild(meta);
+
+        const canEdit = isSuperAdmin || (ride.status !== "COMPLETED");
+        if (canEdit) {
+          const controls = el("div", "controls-row");
+          const statusSelect = el("select");
+          RIDE_STATUSES.forEach((st) => {
+            const opt = el("option", null, st);
+            opt.value = st;
+            if (st === ride.status) opt.selected = true;
+            statusSelect.appendChild(opt);
+          });
+
+          const driverInput = el("input");
+          driverInput.type = "text";
+          driverInput.value = ride.driverName || "Driver";
+          driverInput.placeholder = "Driver Name";
+
+          const plateInput = el("input");
+          plateInput.type = "text";
+          plateInput.value = ride.vehicleNumber || "UP-32-AT-4412";
+          plateInput.placeholder = "Vehicle Number";
+          plateInput.style.width = "140px";
+
+          const saveBtn = el("button", "btn btn-primary btn-sm", "अपडेट करें");
+          saveBtn.type = "button";
+          saveBtn.addEventListener("click", async () => {
+            try {
+              await updateDoc(doc(db, "rides", ride.id), {
+                status: statusSelect.value,
+                driverName: driverInput.value.trim().slice(0, 120) || "Driver",
+                vehicleNumber: plateInput.value.trim().slice(0, 40) || "NA",
+                updatedAt: serverTimestamp()
+              });
+              showToast(`राइड ${ride.id} अपडेट हो गई (${statusSelect.value})।`);
+            } catch (err) {
+              showError("राइड अपडेट त्रुटि: " + err.message);
+            }
+          });
+
+          controls.appendChild(statusSelect);
+          controls.appendChild(driverInput);
+          controls.appendChild(plateInput);
+          controls.appendChild(saveBtn);
+
+          if (isSuperAdmin) {
+            const delBtn = el("button", "btn btn-danger btn-sm", "हटाएं");
+            delBtn.type = "button";
+            delBtn.addEventListener("click", async () => {
+              if (!confirm(`क्या आप राइड ${ride.id} को हटाना चाहते हैं?`)) return;
+              try {
+                await deleteDoc(doc(db, "rides", ride.id));
+                showToast(`राइड ${ride.id} हटा दी गई।`);
+              } catch (err) {
+                showError("राइड हटाने में त्रुटि: " + err.message);
+              }
+            });
+            controls.appendChild(delBtn);
+          }
+
+          card.appendChild(controls);
+        }
+
+        ridesList.appendChild(card);
+      });
+    }
+
+    function renderUsers() {
+      const q = userSearch.value.trim().toLowerCase();
+      const filtered = cachedUsers.filter((u) => {
+        if (!q) return true;
+        return [u.id, u.displayName, u.email, u.preferredRole, u.preferredLanguage]
+          .some((v) => String(v || "").toLowerCase().includes(q));
+      });
+
+      usersCountLabel.textContent = `${filtered.length} users`;
+      usersList.replaceChildren();
+
+      if (filtered.length === 0) {
+        usersList.appendChild(el("div", "empty-state", "कोई यूज़र प्रोफ़ाइल नहीं मिली।"));
+        return;
+      }
+
+      filtered.forEach((u) => {
+        const card = el("div", "item-card");
+        const header = el("div", "item-header");
+        header.appendChild(el("span", "item-title", `${u.displayName || "User"} (${u.email || u.id})`));
+
+        const lockBadge = el(
+          "span",
+          u.appLocked ? "badge badge-danger" : "badge badge-success",
+          u.appLocked ? "APP LOCKED" : "ACTIVE"
+        );
+        header.appendChild(lockBadge);
+        card.appendChild(header);
+
+        const meta = el("div", "item-meta");
+        meta.appendChild(el("span", null, `UID: ${u.id}`));
+        meta.appendChild(el("span", null, `Role: ${u.preferredRole || "CUSTOMER"}`));
+        meta.appendChild(el("span", null, `भाषा: ${u.preferredLanguage || "hi"}`));
+        meta.appendChild(el("span", null, `Shares: ${u.totalSharesCount ?? 0}`));
+        meta.appendChild(el("span", null, `अपडेट: ${formatTime(u.updatedAt)}`));
+        card.appendChild(meta);
+
+        const controls = el("div", "controls-row");
+        const toggleLockBtn = el(
+          "button",
+          u.appLocked ? "btn btn-primary btn-sm" : "btn btn-danger btn-sm",
+          u.appLocked ? "App Unlock करें" : "External Safety Lock चालू करें"
+        );
+        toggleLockBtn.type = "button";
+        toggleLockBtn.addEventListener("click", async () => {
+          try {
+            const nextLocked = !Boolean(u.appLocked);
+            await updateDoc(doc(db, "users", u.id), {
+              appLocked: nextLocked,
+              updatedAt: serverTimestamp()
+            });
+            showToast(`${u.displayName || u.id} का ऐप ${nextLocked ? "लॉक" : "अनलॉक"} कर दिया गया।`);
+          } catch (err) {
+            showError("App Lock बदलने में त्रुटि: " + err.message);
+          }
+        });
+
+        const viewLogsBtn = el("button", "btn btn-secondary btn-sm", "Share Logs देखें");
+        viewLogsBtn.type = "button";
+        viewLogsBtn.addEventListener("click", () => {
+          shareLogUserSelect.value = u.id;
+          subscribeShareLogs(u.id);
+          switchTab("share_logs");
+        });
+
+        controls.appendChild(toggleLockBtn);
+        controls.appendChild(viewLogsBtn);
+        card.appendChild(controls);
+
+        usersList.appendChild(card);
+      });
+    }
+
+    function renderShareLogs() {
+      shareLogsCountLabel.textContent = `${cachedShareLogs.length} logs`;
+      shareLogsList.replaceChildren();
+
+      if (cachedShareLogs.length === 0) {
+        shareLogsList.appendChild(el("div", "empty-state", "इस यूज़र के लिए कोई Share Log नहीं मिला।"));
+        return;
+      }
+
+      cachedShareLogs.forEach((log) => {
+        const card = el("div", "item-card");
+        const header = el("div", "item-header");
+        header.appendChild(el("span", "item-title", `${log.label || "Apna Saathi Link"} • ${log.ownerName || log.userId}`));
+        header.appendChild(el("span", "badge badge-neutral", log.fullMessage ? "Full Invite" : "Link Only"));
+        card.appendChild(header);
+
+        card.appendChild(el("div", null, log.content || ""));
+
+        const meta = el("div", "item-meta");
+        meta.appendChild(el("span", null, `User UID: ${log.ownerUid || log.userId}`));
+        meta.appendChild(el("span", null, `समय: ${formatTime(log.createdAt)}`));
+        card.appendChild(meta);
+
+        const controls = el("div", "controls-row");
+        const delBtn = el("button", "btn btn-danger btn-sm", "Log हटाएं");
+        delBtn.type = "button";
+        delBtn.addEventListener("click", async () => {
+          if (!confirm("क्या आप यह Share Log हटाना चाहते हैं?")) return;
+          try {
+            const targetUid = log.ownerUid || log.userId;
+            await deleteDoc(doc(db, "users", targetUid, "share_logs", log.id));
+            showToast("Share Log हटा दिया गया।");
+          } catch (err) {
+            showError("Share Log हटाने में त्रुटि: " + err.message);
+          }
+        });
+        controls.appendChild(delBtn);
+        card.appendChild(controls);
+
+        shareLogsList.appendChild(card);
+      });
+    }
+
+    onAuthStateChanged(auth, async (user) => {
+      showError("");
+      activeUser = user;
+
+      if (!user) {
+        isSuperAdmin = false;
+        clearListeners();
+        cachedOrders = [];
+        cachedRides = [];
+        cachedUsers = [];
+        cachedShareLogs = [];
+
+        loginBtn.classList.remove("hidden");
+        logoutBtn.classList.add("hidden");
+        dashboardSection.classList.add("hidden");
+        roleBadge.className = "badge badge-neutral";
+        roleBadge.textContent = "Signed Out";
+        userTitle.textContent = "स्वागत है — Apna Saathi वेब पोर्टल";
+        statusText.textContent = "लाइव डेटा देखने के लिए Google खाते से साइन इन करें।";
+        return;
+      }
+
+      loginBtn.classList.add("hidden");
+      logoutBtn.classList.remove("hidden");
+      userTitle.textContent = `${user.displayName || "Google User"} (${user.email || user.uid})`;
+      statusText.textContent = "एडमिन अधिकार और लाइव डेटाबेस कनेक्शन जांच रहे हैं...";
+
+      isSuperAdmin = await verifyAndBootstrapAdmin(user);
+
+      if (isSuperAdmin) {
+        roleBadge.className = "badge badge-success";
+        roleBadge.textContent = "Super Admin Active";
+        statusText.textContent = "सत्यापित Super Admin प्रवेश सक्रिय — सभी यूज़र्स, ऑर्डर, राइड और शेयर लॉग लाइव जुड़े हैं।";
+        usersTabBtn.textContent = "Users (All)";
+        loadAllShareLogsBtn.classList.remove("hidden");
+      } else {
+        roleBadge.className = "badge badge-warn";
+        roleBadge.textContent = "Customer View (Non-Admin)";
+        statusText.textContent = "सामान्य उपयोगकर्ता मोड — केवल आपका अपना डेटा और शेयर लॉग दिखाई दे रहे हैं।";
+        usersTabBtn.textContent = "My Profile";
+        loadAllShareLogsBtn.classList.add("hidden");
+      }
+
+      dashboardSection.classList.remove("hidden");
+      startLiveListeners(user, isSuperAdmin);
+    });
+  </script>
+</body>
+</html>
